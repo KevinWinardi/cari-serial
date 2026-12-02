@@ -17,7 +17,7 @@
         <p>Poster belum tersedia.</p>
         @endif
     </div>
-    <div class="col-md-8">
+    <div class="col-md-8 card p-4">
         <h1 class="h2">{{ $show['name'] }}</h1>
         <dl class="row">
             <dt class="col-sm-3">Bahasa</dt>

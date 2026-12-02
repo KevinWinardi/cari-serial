@@ -27,7 +27,7 @@
     </style>
 </head>
 
-<body>
+<body class="min-vh-100 d-flex flex-column ">
     <nav class="navbar bg-dark navbar-dark">
         <div class="container">
             <a class="navbar-brand" href="{{ route('serial.index') }}">
@@ -35,17 +35,28 @@
             </a>
         </div>
     </nav>
-    <main class="container py-4">
+    <main class="container py-4 flex-fill">
         @yield('content')
     </main>
-    <footer class="container pb-4 text-secondary small">
-        Sumber data:
-        <a href="https://www.tvmaze.com/">TVmaze</a>.
-        Lisensi data
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/">
-            CC BY-SA 4.0
-        </a>.
-        Data diolah untuk ditampilkan pada aplikasi latihan.
+    <footer class="p-2 text-secondary small">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h2>Cari Serial</h2>
+                    <p>Cari serial favoritmu dengan mudah</p>
+                </div>
+
+                <div class="col-md-9">
+                    Sumber data:
+                    <a href="https://www.tvmaze.com/">TVmaze</a>.
+                    Lisensi data
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                        CC BY-SA 4.0
+                    </a>.
+                    Data diolah untuk ditampilkan pada aplikasi latihan.
+                </div>
+            </div>
+        </div>
     </footer>
 </body>
 

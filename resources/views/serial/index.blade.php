@@ -32,9 +32,15 @@
     <div class="col-12 col-md-6 col-lg-4">
         <article class="card h-100">
             @if (! empty($show['image']['medium']))
-            <img src="{{ $show['image']['medium'] }}"
-                alt="Poster {{ $show['name'] }}"
-                class="card-img-top poster" loading="lazy">
+            <div class="position-relative">
+                <img src="{{ $show['image']['medium'] }}"
+                    alt="Poster {{ $show['name'] }}"
+                    class="card-img-top poster" loading="lazy">
+
+                <span class="position-absolute bottom-0 start-0 bg-black text-warning p-2 rounded-end">
+                    {{ $show['rating']['average'] ?? '-' }} ⭐
+                </span>
+            </div>
             @else
             <div class="poster-empty d-flex align-items-center
  justify-content-center text-secondary">
@@ -43,10 +49,11 @@
             @endif
             <div class="card-body d-flex flex-column">
                 <h2 class="h5">{{ $show['name'] }}</h2>
-                <p class="mb-1">
-                    Bahasa: {{ $show['language'] ?? '-' }}
-                </p>
-                <p>Rating: {{ $show['rating']['average'] ?? '-' }}</p>
+                <d class="row">
+                    <p class="col-12 text-truncate">
+                        {{ strip_tags($show['summary'] ?? 'Belum tersedia.') }}
+                    </p>
+                </d>
                 <a class="btn btn-outline-primary mt-auto"
                     href="{{ route('serial.show', $show['id']) }}">
                     Lihat detail
